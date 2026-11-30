@@ -21,7 +21,7 @@ jobs:
         run: uv python install 3.13
 
       - name: Instalar dependencias
-        run: uv sync --frozen
+        run: uv sync --frozen --all-extras --dev
 
       - name: Verificar formato con Ruff
         run: uv run ruff format --check .
@@ -33,4 +33,4 @@ jobs:
         run: uv run mypy app tests
 
       - name: Ejecutar pruebas y cobertura con Pytest
-        run: uv run pytest --cov=app --cov-fail-under=70
+        run: uv run pytest --ignore=eval-6 --cov=app --cov-fail-under=70

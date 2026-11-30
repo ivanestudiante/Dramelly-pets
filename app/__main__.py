@@ -1,4 +1,4 @@
-from app.cli import cli
+from app.cli import app
 
 if __name__ == "__main__":
-    cli()
+    app()

@@ -441,6 +441,16 @@ dev = [
     { name = "types-tabulate" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "pytest" },
+    { name = "pytest-cov" },
+    { name = "ruff" },
+    { name = "types-pymysql" },
+    { name = "types-tabulate" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115.0" },
@@ -459,6 +469,16 @@ requires-dist = [
     { name = "uvicorn", specifier = ">=0.32.0" },
 ]
 provides-extras = ["dev"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=2.4.1" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pytest-cov", specifier = ">=7.1.0" },
+    { name = "ruff", specifier = ">=0.17.6" },
+    { name = "types-pymysql", specifier = ">=1.2.4.20261122" },
+    { name = "types-tabulate", specifier = ">=0.10.0.20261006" },
+]
 
 [[package]]
 name = "exceptiongroup"
