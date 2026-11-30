@@ -1,0 +1,68 @@
+@startuml
+' Configuraciones visuales para que se vea como un Diagrama ER
+hide circle
+skinparam linetype ortho
+
+' Definición de Entidades y sus atributos
+entity "proveedores" as prov {
+  *id_proveedor : INT <<PK>>
+  --
+  nombre_empresa : VARCHAR(100)
+  contacto_nombre : VARCHAR(100)
+  telefono : VARCHAR(20)
+  email : VARCHAR(100)
+  direccion : TEXT
+  fecha_registro : TIMESTAMP
+}
+
+entity "clientes" as cli {
+  *id_cliente : INT <<PK>>
+  --
+  nombre : VARCHAR(50)
+  apellido : VARCHAR(50)
+  telefono : VARCHAR(20)
+  email : VARCHAR(100)
+  direccion : TEXT
+  fecha_registro : TIMESTAMP
+}
+
+entity "productos" as prod {
+  *id_producto : INT <<PK>>
+  --
+  id_proveedor : INT <<FK>>
+  codigo_barra : VARCHAR(50)
+  nombre : VARCHAR(100)
+  descripcion : TEXT
+  categoria : ENUM
+  precio_compra : DECIMAL(10,2)
+  precio_venta : DECIMAL(10,2)
+  stock : INT
+  fecha_creacion : TIMESTAMP
+}
+
+entity "ventas" as ven {
+  *id_venta : INT <<PK>>
+  --
+  id_cliente : INT <<FK>>
+  fecha_venta : TIMESTAMP
+  metodo_pago : ENUM
+  total : DECIMAL(10,2)
+}
+
+entity "detalle_ventas" as det {
+  *id_detalle : INT <<PK>>
+  --
+  id_venta : INT <<FK>>
+  id_producto : INT <<FK>>
+  cantidad : INT
+  precio_unitario : DECIMAL(10,2)
+  subtotal : DECIMAL(10,2)
+}
+
+' Relaciones (Cardinalidad)
+prov ||--o{ prod : "suministra"
+cli ||--o{ ven : "realiza"
+ven ||--|{ det : "contiene"
+prod ||--o{ det : "incluido en"
+
+@enduml

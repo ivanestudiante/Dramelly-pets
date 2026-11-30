@@ -1,0 +1,16 @@
+:email: ivanjardimestudiante@gmail.com 
+:doctype: article
+:date: 2026-10-03
+:encoding: utf-8
+:lang: es
+:icons: font
+:toc: right
+:toc-title: Índice
+:toclevels: 2
+:hardbreaks:
+:sectnums!:
+:copyblocks:
+:linkattrs:
+:hide-uri-scheme:
+:experimental:
+:plantuml:

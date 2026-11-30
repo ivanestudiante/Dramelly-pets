@@ -1,0 +1,44 @@
+= *Dramelly Pets*
+include::../include/atributos.adoc[]
+
+== Datos de la Actividad
+* **Materia:** Leng-Prog-2
+* **Sección:** DCM-0501IIV1
+* **Evaluación:** Evaluación 06
+
+=== Integrantes
+* Ivan Jardim
+* Valeria Gonzalez
+* Antonio Duran
+* Leonardo Marchan
+* Sofia Soto
+* Sebastian Colmenares
+
+== *Problema*
+
+Se desea informatizar la gestión integral de una tienda física única de productos para mascotas. El establecimiento gestiona un catálogo de productos definidos por su ID de producto, ID de inventario, descripción, precio y stock disponible. Los clientes registrados —identificados por su ID de cliente, junto con nombre, email, teléfono y dirección— realizan sus compras generando un pedido del cual se registra el número de pedido, fecha y hora, ID del cliente, método de pago, dirección de envío, estado del pedido, monto del pedido, IVA y monto total. Un pedido pertenece a un solo cliente y puede incluir varios productos con sus respectivas cantidades. Para los pedidos con despacho a domicilio, la entrega se asocia a una única zona de entrega (código, nombre) a la que pueden asignarse múltiples pedidos. La logística de envíos está a cargo de repartidores —de los que se guarda DNI, nombre, teléfono, dirección, salario y población— donde un repartidor distribuye muchos pedidos pero cada pedido es gestionado por un único repartidor, conduciendo vehículos de reparto —con matrícula, modelo, tipo y capacidad— bajo una relación en la que un repartidor puede conducir diferentes vehículos en fechas distintas y un vehículo puede ser operado por varios repartidores.
+
+* Técnica:
+* Instrumento:
+* Información:
+
+== *Requerimientos*
+
+* Requerimientos funcionales.
+
+** RF-01: CRUD Productos (Id Productos,Id inventario, descripción, Precio, stock)
+
+** RF-02: CRUD Pedidos (numero de pedido,fecha y hora, Id del cliente, metodo de pago, direccion de envio, estado del pedido,monto del pedido, IVA, monto total)
+
+
+* Requerimientos  no funcionales.
+
+** RNF-01 SO: Debian 13 (Trixie)
+** RNF-02 Gestor de leng-Prog: Python
+
+== *Modelado*
+
+image::../assets/img/diagrama-relacional.png[]
+
+image::../assets/img/diagrama-e-r.png[]
+
