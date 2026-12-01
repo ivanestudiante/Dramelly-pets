@@ -18,18 +18,20 @@ include::../include/atributos.adoc[]
 
 Se desea informatizar la gestión integral de una tienda física única de productos para mascotas. El establecimiento gestiona un catálogo de productos definidos por su ID de producto, ID de inventario, descripción, precio y stock disponible. Los clientes registrados —identificados por su ID de cliente, junto con nombre, email, teléfono y dirección— realizan sus compras generando un pedido del cual se registra el número de pedido, fecha y hora, ID del cliente, método de pago, dirección de envío, estado del pedido, monto del pedido, IVA y monto total. Un pedido pertenece a un solo cliente y puede incluir varios productos con sus respectivas cantidades. Para los pedidos con despacho a domicilio, la entrega se asocia a una única zona de entrega (código, nombre) a la que pueden asignarse múltiples pedidos. La logística de envíos está a cargo de repartidores —de los que se guarda DNI, nombre, teléfono, dirección, salario y población— donde un repartidor distribuye muchos pedidos pero cada pedido es gestionado por un único repartidor, conduciendo vehículos de reparto —con matrícula, modelo, tipo y capacidad— bajo una relación en la que un repartidor puede conducir diferentes vehículos en fechas distintas y un vehículo puede ser operado por varios repartidores.
 
-* Técnica:
-* Instrumento:
-* Información:
 
 == *Requerimientos*
 
 * Requerimientos funcionales.
 
-** RF-01: CRUD Productos (Id Productos,Id inventario, descripción, Precio, stock)
-
-** RF-02: CRUD Pedidos (numero de pedido,fecha y hora, Id del cliente, metodo de pago, direccion de envio, estado del pedido,monto del pedido, IVA, monto total)
-
+** RF-01: CRUD de Productos (ID de producto, ID de inventario, descripción, precio y stock disponible).
+** RF-02: CRUD de Inventario (control y actualización de existencias y stock disponible por producto).
+** RF-03: CRUD de Clientes (ID de cliente, nombre, email, teléfono y dirección).
+** RF-04: CRUD de Pedidos (número de pedido, fecha y hora, ID de cliente, método de pago, dirección de envío, estado del pedido, monto del pedido, IVA y monto total).
+** RF-05: Gestión de Detalle de Pedido (asociación de múltiples productos con sus respectivas cantidades dentro de cada pedido y cálculo automático de montos e IVA).
+** RF-06: CRUD de Zonas de Entrega (código y nombre de zona) y asignación de un único repartidor por zona.
+** RF-07: CRUD de Repartidores (DNI, nombre, teléfono, dirección, salario, población y zona asignada) y asignación de entregas a domicilio.
+** RF-08: CRUD de Vehículos de Reparto (matrícula, modelo, tipo y capacidad) y registro histórico de asignaciones por fecha entre repartidores y vehículos.
+** RF-09: Exposición de endpoints REST mediante FastAPI y operaciones desde línea de comandos (CLI con Typer: `version`, `api`, `seed`).
 
 * Requerimientos  no funcionales.
 
@@ -41,4 +43,18 @@ Se desea informatizar la gestión integral de una tienda física única de produ
 image::../assets/img/diagrama-relacional.png[]
 
 image::../assets/img/diagrama-e-r.png[]
+
+== Análisis y reflexión
+
+=== ¿Por qué los tests con pytest permiten detectar el bug antes de producción?
+Permiten ejecutar verificaciones automáticas y repetibles sobre las reglas de dominio, los servicios y los endpoints ante cualquier cambio, detectando errores de cálculo, validación de datos o regresiones antes de desplegar el sistema.
+
+=== ¿Qué diferencia hay entre ruff check y mypy? ¿Qué atrapa cada uno?
+`ruff check` revisa reglas de estilo, imports innecesarios, malas prácticas y errores comunes en el código, mientras que `mypy` comprueba la consistencia de los tipos estáticos en parámetros, variables y valores de retorno (especialmente con tipado estricto).
+
+=== ¿Por qué pyproject.toml es preferible a requirements.txt para un proyecto moderno?
+Porque centraliza en un solo archivo estándar la información del paquete, las dependencias principales y de desarrollo, el punto de entrada de la CLI (`[project.scripts]`) y la configuración de herramientas como `ruff` y `mypy`.
+
+=== ¿Qué ventaja aporta uv frente a pip + venv?
+Resuelve e instala paquetes más rápido y gestiona el entorno y su archivo de bloqueo (`uv.lock`) de forma reproducible entre distintos equipos[cite: 3, 5].
 
